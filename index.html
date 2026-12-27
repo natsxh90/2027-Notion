@@ -18,8 +18,9 @@
     <script type="module">
   
       // Import the functions you need from the SDKs you need
-import { initializeApp } = await import( "https://gstatic.com" + "/firebasejs/11.0.2/firebase-app.js");
-import {getDatabase, ref, set, onValue} = await import( "https://gstatic.com" + "/firebasejs/11.0.2/firebase-app.js");
+const base =  "https://gstatic.com" + "/firebasejs/11.0.2/firebase-app.js";
+const { initializeApp } = await import( "https://gstatic.com" + "/firebasejs/11.0.2/firebase-app.js");
+const {getDatabase, ref, set, onValue} = await import( "https://gstatic.com" + "/firebasejs/11.0.2/firebase-app.js");
 
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
