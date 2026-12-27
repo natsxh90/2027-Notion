@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily planner 2027</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap');
+:root{--h:215;--bg:#fff;--ink:#33312f;--line:hsl(var(--h) 25% 89%);--tint:hsl(var(--h) 55% 96%);--soft:hsl(var(--h) 55% 88%);--accent:hsl(var(--h) 38% 36%);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--ink:#ebe8e4;--line:hsl(var(--h) 10% 23%);--tint:hsl(var(--h) 18% 15%);--soft:hsl(var(--h) 25% 24%);--accent:hsl(var(--h) 45% 74%)}}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:var(--bg);color:var(--ink);font:14px/1.4 'Nunito Sans',system-ui,sans-serif}
+header{padding:22px 24px;border-radius:20px;background:var(--soft);color:var(--accent);margin-bottom:18px}
+h1{margin:0 0 12px;font:500 30px/1.1 Fraunces,Georgia,serif}
+h2{margin:0 0 8px;font:500 18px Fraunces,Georgia,serif;color:var(--accent)}
+button,input,textarea{font:inherit;color:var(--ink)}
+button,input[type=date]{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:5px 13px}
+button{cursor:pointer}
+main{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+section{flex:1 1 280px}
+.card{background:var(--tint);border-radius:16px;padding:14px;margin-bottom:14px}
+.hour{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line)}
+.hour span{width:52px;font-weight:700;font-size:12px}
+.hour input{flex:1;min-width:0;background:none;border:0;padding:9px 4px;color:var(--ink)}
+.now{background:var(--soft);border-radius:8px}
+ul{list-style:none;margin:0 0 8px;padding:0}
+li{display:flex;gap:8px;align-items:center;padding:3px 0}
+li label{flex:1;display:flex;gap:8px;cursor:pointer;overflow-wrap:anywhere}
+li input:checked+span{text-decoration:line-through;opacity:.55}
+li button{border:0;background:none;padding:0 6px}
+#new,#notes{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+#notes{resize:vertical}
+:focus-visible{outline:2px solid var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <button id="prev" aria-label="Previous day">‹</button>
+  <input type="date" id="pick" min="2027-01-01" aria-label="Choose date">
+  <button id="next" aria-label="Next day">›</button>
+  <button id="todayBtn">Today</button>
+</header>
+<main>
+  <section><h2>Schedule</h2><div id="hours"></div></section>
+  <section>
+    <div class="card"><h2>Checklist</h2><ul id="list"></ul><input id="new" placeholder="Add a task and press Enter" aria-label="New task"></div>
+    <div class="card"><h2>Notes</h2><textarea id="notes" rows="10" aria-label="Notes"></textarea></div>
+  </section>
+</main>
+<script>
+const START = '2027-01-01';
+const memory = {};
+const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return memory[k]; } };
+const save = (k, v) => { memory[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const toDate = s => new Date(s + 'T12:00');
+const todayKey = () => { const t = iso(new Date()); return t < START ? START : t; };
+
+let day, data, lastToday = todayKey();
+const persist = () => save('planner-' + day, data);
+
+function drawList() {
+  list.replaceChildren(...data.tasks.map((task, i) => {
+    const li = el('li'), label = el('label');
+    const box = el('input', { type: 'checkbox', checked: task.done });
+    box.onchange = () => { task.done = box.checked; persist(); };
+    const del = el('button', { textContent: '×', ariaLabel: 'Delete task' });
+    del.onclick = () => { data.tasks.splice(i, 1); persist(); drawList(); };
+    label.append(box, el('span', { textContent: task.text }));
+    li.append(label, del);
+    return li;
+  }));
+}
+
+function show(key) {
+  day = key < START ? START : key;
+  data = load('planner-' + day) || { hours: {}, tasks: [], notes: '' };
+  const d = toDate(day), now = new Date();
+  document.documentElement.style.setProperty('--h', [215,345,145,100,320,45,200,30,15,25,265,165][d.getMonth()]);
+  title.textContent = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+  pick.value = day;
+  notes.value = data.notes;
+  hours.replaceChildren();
+  for (let h = 6; h <= 22; h++) {
+    const name = `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`;
+    const row = el('div', { className: 'hour' });
+    if (day === iso(now) && h === now.getHours()) row.classList.add('now');
+    const input = el('input', { value: data.hours[h] || '', ariaLabel: name });
+    input.oninput = () => { data.hours[h] = input.value; persist(); };
+    row.append(el('span', { textContent: name }), input);
+    hours.append(row);
+  }
+  drawList();
+}
+
+const move = n => { const d = toDate(day); d.setDate(d.getDate() + n); show(iso(d)); };
+prev.onclick = () => move(-1);
+next.onclick = () => move(1);
+todayBtn.onclick = () => show(todayKey());
+pick.onchange = () => pick.value && show(pick.value);
+notes.oninput = () => { data.notes = notes.value; persist(); };
+document.getElementById('new').onkeydown = e => {
+  const text = e.target.value.trim();
+  if (e.key !== 'Enter' || e.isComposing || !text) return;
+  data.tasks.push({ text, done: false });
+  e.target.value = '';
+  persist();
+  drawList();
+};
+// If left open past midnight, move on to the new day
+setInterval(() => {
+  const t = todayKey();
+  if (t !== lastToday) { if (day === lastToday) show(t); lastToday = t; }
+}, 60000);
+show(todayKey());
+</script>
+</body>
+</html>
