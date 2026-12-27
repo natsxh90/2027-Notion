@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 dashboard</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap');
+:root{--h:210;--bg:#fff;--ink:#33312f;--mute:#77726d;--line:hsl(var(--h) 25% 90%);--tint:hsl(var(--h) 55% 96%);--soft:hsl(var(--h) 55% 88%);--accent:hsl(var(--h) 38% 36%);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--ink:#ebe8e4;--mute:#a29d97;--line:hsl(var(--h) 10% 23%);--tint:hsl(var(--h) 18% 15%);--soft:hsl(var(--h) 25% 24%);--accent:hsl(var(--h) 45% 74%)}}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:var(--bg);color:var(--ink);font:14px/1.4 'Nunito Sans',system-ui,sans-serif}
+h1{margin:0 0 14px;padding:28px 24px;border-radius:20px;background:var(--soft);color:var(--accent);font:500 40px/1 Fraunces,Georgia,serif}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+button{font:inherit;color:var(--mute);background:none;border:0;border-radius:99px;padding:5px 13px;cursor:pointer}
+button:hover{background:var(--tint)}
+button[aria-pressed=true]{background:var(--accent);color:var(--bg);font-weight:700}
+.layout{display:flex;flex-wrap:wrap;gap:20px}
+.cal{flex:3 1 420px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-content:start}
+.head{color:var(--mute);text-align:center;font-weight:700;font-size:12px;padding:4px}
+.day{min-height:84px;display:flex;flex-direction:column;padding:7px;border:1px solid var(--line);border-radius:12px}
+.day:empty{border-color:transparent}
+.day:focus-within{background:var(--tint)}
+.day span{align-self:flex-start;min-width:22px;text-align:center;border-radius:99px;font-weight:700}
+.today span{background:var(--accent);color:var(--bg)}
+textarea{font:inherit;color:inherit;background:transparent;border:0;width:100%;resize:none}
+.day textarea{flex:1;font-size:12px}
+aside{flex:1 1 200px}
+aside label{display:block;font:500 18px Fraunces,Georgia,serif;color:var(--accent);background:var(--tint);border-radius:16px;padding:14px;margin-bottom:12px}
+aside textarea{display:block;margin-top:6px;color:var(--ink);font:14px/1.6 'Nunito Sans',system-ui,sans-serif;resize:vertical}
+:focus-visible{outline:2px solid var(--accent)}
+</style>
+</head>
+<body>
+<h1 id="title"></h1>
+<nav id="tabs"></nav>
+<div class="layout">
+  <div class="cal" id="cal"></div>
+  <aside id="side"></aside>
+</div>
+<script>
+const YEAR = 2027;
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const memory = {};
+const load = k => { try { return localStorage.getItem(k) || ''; } catch { return memory[k] || ''; } };
+const save = (k, v) => { memory[k] = v; try { localStorage.setItem(k, v); } catch {} };
+const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+
+function field(key, label, rows) {
+  const t = el('textarea', { value: load(key), rows, ariaLabel: label });
+  t.oninput = () => save(key, t.value);
+  return t;
+}
+
+function show(m) {
+  document.documentElement.style.setProperty('--h', [215,345,145,100,320,45,200,30,15,25,265,165][m]);
+  title.textContent = `${MONTHS[m]} ${YEAR}`;
+  [...tabs.children].forEach((b, i) => b.setAttribute('aria-pressed', i === m));
+  cal.replaceChildren();
+  ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(d => cal.append(el('div', { className: 'head', textContent: d })));
+  const first = new Date(YEAR, m, 1).getDay();
+  const count = new Date(YEAR, m + 1, 0).getDate();
+  const cells = Math.ceil((first + count) / 7) * 7;
+  const now = new Date();
+  for (let i = 0; i < cells; i++) {
+    const d = i - first + 1;
+    const box = el('div', { className: 'day' });
+    if (d >= 1 && d <= count) {
+      if (now.getFullYear() === YEAR && now.getMonth() === m && now.getDate() === d) box.classList.add('today');
+      box.append(el('span', { textContent: d }), field(`${YEAR}-${m}-${d}`, `${MONTHS[m]} ${d}`, 2));
+    }
+    cal.append(box);
+  }
+  side.replaceChildren();
+  [['goals','Goals'], ['todo','To-do'], ['notes','Notes']].forEach(([id, name]) => {
+    const label = el('label', { textContent: name });
+    label.append(field(`${YEAR}-${m}-${id}`, name, 5));
+    side.append(label);
+  });
+}
+
+MONTHS.forEach((name, i) => {
+  const b = el('button', { textContent: name.slice(0, 3) });
+  b.onclick = () => show(i);
+  tabs.append(b);
+});
+const today = new Date();
+show(today.getFullYear() === YEAR ? today.getMonth() : 0);
+</script>
+</body>
+</html>
