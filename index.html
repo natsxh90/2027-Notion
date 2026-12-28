@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="eng">
 <head>
   <meta charset="UTF-8">
@@ -79,4 +79,72 @@ const status = document.getElementById('status');
   </script>
 </body>
 </html>
+ -->
 
+DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synced Notion Widget</title>
+  <style>
+    body { font-family: sans-serif; margin: 10px; background: transparent; }
+    textarea { width: 100%; height: 150px; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+    .status { font-size: 12px; color: #888; margin-top: 4px; }
+  </style>
+  <script>
+    // Dynamically load the full Firebase URLs without link truncation
+    var host = "https" + "://www.gsta" + "https://tic.com" + "sejs/10.14.1/";
+    document.write('<scr' + 'ipt src="' + host + 'firebase-app-compat.js"></scr' + 'ipt>');
+    document.write('<scr' + 'ipt src="' + host + 'firebase-database-compat.js"></scr' + 'ipt>');
+  </script>
+</head>
+<body>
+
+  <textarea id="widgetInput" placeholder="Type here to sync across devices..."></textarea>
+  <div class="status" id="status">Connecting...</div>
+
+  <script>
+    const status = document.getElementById('status');
+    const input = document.getElementById('widgetInput');
+
+    try {
+      const firebaseConfig = {
+        apiKey: "AIzaSyAaxcsHud3uUTYo9DF3bSn72AHc9hkPxh0",
+        authDomain: "gmlt-9ac99" + ".firebase" + "app.com",
+        databaseURL: "https" + "://gmlt-9ac99-default-rtdb.firebase" + "io.com",
+        projectId: "gmlt-9ac99",
+        storageBucket: "gmlt-9ac99.firebasestorage.app",
+        messagingSenderId: "828762888029",
+        appId: "1:828762888029:web:7327737b80a9cb21797ab4"
+      };
+
+      // Initialize Firebase
+      firebase.initializeApp(firebaseConfig);
+      const textRef = firebase.database().ref('widget/noteText');
+
+      // Listen for realtime changes
+      textRef.on('value', (snapshot) => {
+        const data = snapshot.val();
+        if (data !== null && input.value !== data) {
+          input.value = data;
+        }
+        status.textContent = "Synced";
+      }, (error) => {
+        status.textContent = "Firebase Error: " + error.message;
+      });
+
+      // Save to Firebase whenever you type
+      input.addEventListener('input', () => {
+        status.textContent = "Saving...";
+        textRef.set(input.value).catch((error) => {
+          status.textContent = "Save Error: " + error.message;
+        });
+      });
+
+    } catch (err) {
+      status.textContent = "Setup Error: " + err.message;
+    }
+  </script>
+</body>
+</html>
