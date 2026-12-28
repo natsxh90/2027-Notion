@@ -48,21 +48,29 @@ const db = getDatabase(app);
 const input = document.getElementById('widgetInput');
 const status = document.getElementById('status');
 
-//listen for realtime changes
-onValue(textRef. (snapshot) => {
+ // Listen for realtime changes
+      textRef.on('value', (snapshot) => {
         const data = snapshot.val();
-      if (data !== null && input.value !== data) {
-        input.value=data;
-      }
+        if (data !== null && input.value !== data) {
+          input.value = data;
+        }
         status.textContent = "Synced";
+      }, (error) => {
+        status.textContent = "Firebase Error: " + error.message;
       });
 
-//save to firebase whenever you type
-input.addEventListener('input', () =>{
-  status.textContent = "Saving...";
-  set(textRef, input.value);
-});
-    </script>
-  </body>
+      // Save to Firebase whenever you type
+      input.addEventListener('input', () => {
+        status.textContent = "Saving...";
+        textRef.set(input.value).catch((error) => {
+          status.textContent = "Save Error: " + error.message;
+        });
+      });
+
+    } catch (err) {
+      status.textContent = "Setup Error: " + err.message;
+    }
+  </script>
+</body>
 </html>
 
