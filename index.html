@@ -60,14 +60,23 @@ import { getDatabase } from "firebase/database";
   const app = initializeApp(firebaseConfig);
   const db = getDatabase(app);
 
-    onValue(textRef, (snapshot) => {
-  const liveText = snapshot.val();
-  
-  // Prevent overwriting while actively typing on the current device
-  if (liveText !== null && textBox.value !== liveText) {
-    textBox.value = liveText;
-  }
-});
+ 
+    // 3. Listen for live updates from other devices
+    onValue(noteRef, (snapshot) => {
+      const data = snapshot.val();
+      if (data !== null && noteInput.value !== data) {
+        noteInput.value = data;
+      }
+      statusText.textContent = "Synced";
+    }, (error) => {
+      statusText.textContent = "Connection error: " + error.message;
+    });
+
+    // 4. Save changes to Firebase when typing
+    noteInput.addEventListener('input', () => {
+      statusText.textContent = "Saving...";
+      set(noteRef, noteInput.value);
+    });
 
 </script>
   //   import { initializeApp } from "https://gstatic.com";
