@@ -1,0 +1,106 @@
+<!DODCTYPE html>
+<html lang="en">
+<head>
+  <meta charset = "UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name = "viewport" content ="widthe=device-width, initial-scale=1.0">
+  <title>
+    Widget Test
+  </title>
+  <body>
+    <div>
+      id="enterDetails"
+      <h1> Enter Details</h1>
+      <h4>ID</h4>
+      <input id="enterID" type="text">
+
+       <h4>Name</h4>
+      <input id="enterName" type="text">
+
+       <h4>Age</h4>
+      <input id="enterAge" type="number"> <br><br>
+
+      <button id="insert">INSERT</button>
+      <button id="update">UPDATE</button>
+      <button id="remove">REMOVE</button> <br><br>
+    </div>
+    
+    <div>
+      id="findDetails"
+      <h1> Find by ID</h1>
+      <h4>ID</h4>
+      <input id="findID" type="text"> <br><br>
+      <button id="find">FIND</button>
+
+      <h3 id="findName" type = "text"></h3>
+      <h3 id="findAge" type = "text"></h3> <br><br>
+      
+    </div>
+
+    <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyAAxesHUd3UuTYo9QF3bSn72AHd9hkPxh8",
+    authDomain: "gmlt-9ac99.firebaseapp.com",
+    projectId: "gmlt-9ac99",
+    storageBucket: "gmlt-9ac99.firebasestorage.app",
+    messagingSenderId: "828762888029",
+    appId: "1:828762888029:web:7327737b00a9c521797ab4",
+    measurementId: "G-41HCDN810L"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+
+  import{getDatabase, set, get, update, remove, ref, child} //call databse, set data, get data, update data, remove it, reference it
+    from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+    //variables
+  const db = getDatabase();
+
+  var enterID = document.querySelector("#enterID");
+  var enterName = document.querySelector("#enterName");
+  var enterAge = document.querySelector("#enterAge");
+  var findName = document.querySelector("#findName");
+  var findAge = document.querySelector("#findAge");
+
+  var insertBtn = document.querySelector("#insert");
+  var updateBtn = document.querySelector("#update");
+  var removeBtn = document.querySelector("#remove");
+  var findBtn = document.querySelector("#find");
+
+      function InsertData(){ //puts the data in the database. saves the actual value we type in .val is important
+        set(ref(db, "People/" + enterID.value),{
+          Name: enterName.value,
+          ID: enterID.value,
+          Age: enterAge.value,
+        })
+        .then(()=>{
+          alert("data added succsfully")
+        })
+        .catch((error)=>{
+          alert(error)
+        })
+      }
+
+      function FindData(){}
+
+      function UpdateData(){}
+
+      function RemoveData(){}
+
+  insertBtn.addEventListener('click',InsertData)
+  updateBtn.addEventListener('click',UpdateData)
+  removeBtn.addEventListener('click',RemoveData)
+  findBtn.addEventListener('click',FindData)
+</script>
+  </body>
+</head>
