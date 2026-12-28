@@ -1,305 +1,69 @@
-<!-- <!DODCTYPE html>
-<html lang="en">
-<head>
-  <meta charset = "UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name = "viewport" content ="widthe=device-width, initial-scale=1.0">
-  <title>
-    Widget Test
-  </title>
-  <body>
-    <div>
-      id="enterDetails"
-      <h1> Enter Details</h1>
-      <h4>ID</h4>
-      <input id="enterID" type="text">
-
-       <h4>Name</h4>
-      <input id="enterName" type="text">
-
-       <h4>Age</h4>
-      <input id="enterAge" type="number"> <br><br>
-
-      <button id="insert">INSERT</button>
-      <button id="update">UPDATE</button>
-      <button id="remove">REMOVE</button> <br><br>
-    </div>
-    
-    <div>
-      id="findDetails"
-      <h1> Find by ID</h1>
-      <h4>ID</h4>
-      <input id="findID" type="text"> <br><br>
-      <button id="find">FIND</button>
-
-      <h3 id="findName" type = "text"></h3>
-      <h3 id="findAge" type = "text"></h3> <br><br>
-      
-    </div>
-
-    <script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyAAxesHUd3UuTYo9QF3bSn72AHd9hkPxh8",
-    authDomain: "gmlt-9ac99.firebaseapp.com",
-    projectId: "gmlt-9ac99",
-    storageBucket: "gmlt-9ac99.firebasestorage.app",
-    messagingSenderId: "828762888029",
-    appId: "1:828762888029:web:7327737b00a9c521797ab4",
-    measurementId: "G-41HCDN810L"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-
-  import{getDatabase, set, get, update, remove, ref, child} //call databse, set data, get data, update data, remove it, reference it
-    from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
-
-    //variables
-  const db = getDatabase();
-
-  var enterID = document.querySelector("#enterID");
-  var enterName = document.querySelector("#enterName");
-  var enterAge = document.querySelector("#enterAge");
-  var findName = document.querySelector("#findName");
-  var findAge = document.querySelector("#findAge");
-
-  var insertBtn = document.querySelector("#insert");
-  var updateBtn = document.querySelector("#update");
-  var removeBtn = document.querySelector("#remove");
-  var findBtn = document.querySelector("#find");
-
-      function InsertData(){ //puts the data in the database. saves the actual value we type in .val is important
-        set(ref(db, "People/" + enterID.value),{
-          Name: enterName.value,
-          ID: enterID.value,
-          Age: enterAge.value,
-        })
-        .then(()=>{
-          alert("data added succsfully")
-        })
-        .catch((error)=>{
-          alert(error)
-        })
-      }
-
-      function FindData(){}
-
-      function UpdateData(){}
-
-      function RemoveData(){}
-
-  insertBtn.addEventListener('click',InsertData)
-  updateBtn.addEventListener('click',UpdateData)
-  removeBtn.addEventListener('click',RemoveData)
-  findBtn.addEventListener('click',FindData)
-</script>
-  </body>
-</head> -->
-
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>2027 dashboard</title>
-    <style>
-    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap');
-    :root {
-        --h: 210;
-        --bg: #fff;
-        --ink: #33312f;
-        --mute: #77726d;
-        --line: hsl(var(--h) 25% 90%);
-        --tint: hsl(var(--h) 55% 96%);
-        --soft: hsl(var(--h) 55% 88%);
-        --accent: hsl(var(--h) 38% 36%);
-        color-scheme: light dark
-    }
-
-    @media (prefers-color-scheme: dark) {
-        :root {
-            --bg: #191919;
-            --ink: #ebe8e4;
-            --mute: #a29d97;
-            --line: hsl(var(--h) 10% 23%);
-            --tint: hsl(var(--h) 18% 15%);
-            --soft: hsl(var(--h) 25% 24%);
-            --accent: hsl(var(--h) 45% 74%)
-        }
-    }
-
-    * {
-        box-sizing: border-box
-    }
-
-    body {
-        margin: 0;
-        padding: 20px;
-        background: var(--bg);
-        color: var(--ink);
-        font: 14px/1.4 'Nunito Sans', system-ui, sans-serif
-    }
-
-    h1 {
-        margin: 0 0 14px;
-        padding: 28px 24px;
-        border-radius: 20px;
-        background: var(--soft);
-        color: var(--accent);
-        font: 500 40px/1 Fraunces, Georgia, serif
-    }
-
-    nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-bottom: 16px
-    }
-
-    button {
-        font: inherit;
-        color: var(--mute);
-        background: none;
-        border: 0;
-        border-radius: 99px;
-        padding: 5px 13px;
-        cursor: pointer
-    }
-
-    button:hover {
-        background: var(--tint)
-    }
-
-    button[aria-pressed=true] {
-        background: var(--accent);
-        color: var(--bg);
-        font-weight: 700
-    }
-
-    .layout {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 20px
-    }
-
-    .cal {
-        flex: 3 1 420px;
-        display: grid;
-        grid-template-columns: repeat(7, minmax(0, 1fr));
-        gap: 6px;
-        align-content: start
-    }
-
-    .head {
-        color: var(--mute);
-        text-align: center;
-        font-weight: 700;
-        font-size: 12px;
-        padding: 4px
-    }
-
-    .day {
-        min-height: 84px;
-        display: flex;
-        flex-direction: column;
-        padding: 7px;
-        border: 1px solid var(--line);
-        border-radius: 12px
-    }
-
-    .day:empty {
-        border-color: transparent
-    }
-
-    .day:focus-within {
-        background: var(--tint)
-    }
-
-    .day span {
-        align-self: flex-start;
-        min-width: 22px;
-        text-align: center;
-        border-radius: 99px;
-        font-weight: 700
-    }
-
-    .day.today {
-        background: var(--soft);
-        border: 2px solid var(--accent)
-    }
-
-    .today span {
-        background: var(--accent);
-        color: var(--bg)
-    }
-
-    textarea {
-        font: inherit;
-        color: inherit;
-        background: transparent;
-        border: 0;
-        width: 100%;
-        resize: none
-    }
-
-    .day textarea {
-        flex: 1;
-        font-size: 12px
-    }
-
-    aside {
-        flex: 1 1 200px
-    }
-
-    aside label {
-        display: block;
-        font: 500 18px Fraunces, Georgia, serif;
-        color: var(--accent);
-        background: var(--tint);
-        border-radius: 16px;
-        padding: 14px;
-        margin-bottom: 12px
-    }
-
-    aside textarea {
-        display: block;
-        margin-top: 6px;
-        color: var(--ink);
-        font: 14px/1.6 'Nunito Sans', system-ui, sans-serif;
-        resize: vertical
-    }
-
-    :focus-visible {
-        outline: 2px solid var(--accent)
-    }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 dashboard</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap');
+:root{--h:210;--bg:#fff;--ink:#33312f;--mute:#77726d;--line:hsl(var(--h) 25% 90%);--tint:hsl(var(--h) 55% 96%);--soft:hsl(var(--h) 55% 88%);--accent:hsl(var(--h) 38% 36%);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--ink:#ebe8e4;--mute:#a29d97;--line:hsl(var(--h) 10% 23%);--tint:hsl(var(--h) 18% 15%);--soft:hsl(var(--h) 25% 24%);--accent:hsl(var(--h) 45% 74%)}}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:var(--bg);color:var(--ink);font:14px/1.4 'Nunito Sans',system-ui,sans-serif}
+h1{margin:0 0 14px;padding:28px 24px;border-radius:20px;background:var(--soft);color:var(--accent);font:500 40px/1 Fraunces,Georgia,serif}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+button{font:inherit;color:var(--mute);background:none;border:0;border-radius:99px;padding:5px 13px;cursor:pointer}
+button:hover{background:var(--tint)}
+button[aria-pressed=true]{background:var(--accent);color:var(--bg);font-weight:700}
+.layout{display:flex;flex-wrap:wrap;gap:20px}
+.cal{flex:3 1 420px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-content:start}
+.head{color:var(--mute);text-align:center;font-weight:700;font-size:12px;padding:4px}
+.day{min-height:84px;display:flex;flex-direction:column;padding:7px;border:1px solid var(--line);border-radius:12px}
+.day:empty{border-color:transparent}
+.day:focus-within{background:var(--tint)}
+.day span{align-self:flex-start;min-width:22px;text-align:center;border-radius:99px;font-weight:700}
+.day.today{background:var(--soft);border:2px solid var(--accent)}
+.today span{background:var(--accent);color:var(--bg)}
+p input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:5px 13px;margin:0 4px 4px 0}
+[hidden]{display:none!important}
+.day button{align-self:flex-start;border:0;padding:0;background:none;color:var(--ink)}
+.day button:hover{text-decoration:underline}
+#dayview{max-width:700px}
+#dayview h2{font:500 18px Fraunces,Georgia,serif;color:var(--accent);margin:18px 0 6px}
+#dayview textarea{background:var(--tint);border-radius:10px;padding:8px;resize:vertical}
+.hour{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.hour span{width:52px;font-size:12px;font-weight:700}
+.task{display:flex;gap:8px;align-items:center}
+.task span{flex:1;overflow-wrap:anywhere}
+.task input:checked+span{text-decoration:line-through;opacity:.55}
+#dayview .cup{width:34px;height:44px;margin:0 6px 6px 0;padding:0;border:2px solid var(--accent);border-radius:4px 4px 12px 12px;background:none}
+#dayview .cup[aria-pressed=true]{background:linear-gradient(transparent 20%,#5aa9e6 20%)}
+textarea{font:inherit;color:inherit;background:transparent;border:0;width:100%;resize:none}
+.day textarea{flex:1;font-size:12px}
+aside{flex:1 1 200px}
+aside label{display:block;font:500 18px Fraunces,Georgia,serif;color:var(--accent);background:var(--tint);border-radius:16px;padding:14px;margin-bottom:12px}
+aside textarea{display:block;margin-top:6px;color:var(--ink);font:14px/1.6 'Nunito Sans',system-ui,sans-serif;resize:vertical}
+:focus-visible{outline:2px solid var(--accent)}
+</style>
 </head>
 <body>
-    <h1 id="title"></h1>
-    <p>
-        <button id="auth">Sign in to sync</button>
-        <span id="syncStatus" role="status">Not syncing</span>
-    </p>
-    <nav id="tabs"></nav>
-    <div class="layout">
-        <div class="cal" id="cal"></div>
-        <aside id="side"></aside>
-    </div>
-    <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-database-compat.js"></script>
-    <script>
-    // PASTE YOUR CONFIG HERE (Firebase console > Project settings > Your apps)firebasejs/13.5.1/firebase-app.js"
-  const firebaseConfig = {
+<h1 id="title"></h1>
+<p><span id="login"><input id="email" type="email" placeholder="Email" aria-label="Email" autocomplete="username">
+<input id="password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password">
+<button id="reset">Set or reset password</button></span>
+<button id="auth">Sign in to sync</button> <span id="syncStatus" role="status">Not syncing</span></p>
+<nav id="tabs"></nav>
+<div id="dayview" hidden></div>
+<div class="layout">
+  <div class="cal" id="cal"></div>
+  <aside id="side"></aside>
+</div>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-database-compat.js"></script>
+<script>
+// PASTE YOUR CONFIG HERE (Firebase console > Project settings > Your apps)
+const firebaseConfig = {
     apiKey: "AIzaSyAAxesHUd3UuTYo9QF3bSn72AHd9hkPxh8",
     authDomain: "gmlt-9ac99.firebaseapp.com",
     projectId: "gmlt-9ac99",
@@ -308,146 +72,182 @@
     appId: "1:828762888029:web:7327737b00a9c521797ab4",
     measurementId: "G-41HCDN810L"
   };
-    const YEAR = 2027;
-    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    const memory = {};
-    const load = k => {
-        try {
-            return localStorage.getItem(k) || '';
-        } catch {
-            return memory[k] || '';
-        }
+
+const YEAR = 2027;
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const memory = {};
+const load = k => { try { return localStorage.getItem(k) || ''; } catch { return memory[k] || ''; } };
+const save = (k, v) => { memory[k] = v; try { localStorage.setItem(k, v); } catch {} };
+const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+
+function field(key, label, rows) {
+  const t = el('textarea', { value: load(key), rows, ariaLabel: label });
+  t.dataset.key = key;
+  t.oninput = () => { save(key, t.value); push(key, t.value); };
+  return t;
+}
+
+let drawTasks = null, tasksKey = '', drawWater = null, waterKey = '';
+function openDay(date) {
+  const m = date.getMonth(), d = date.getDate(), key = `${YEAR}-${m}-${d}`;
+  show(m);
+  cal.replaceChildren();
+  side.replaceChildren();
+  document.querySelector('.layout').hidden = tabs.hidden = true;
+  dayview.hidden = false;
+  title.textContent = date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+
+  const bar = el('p');
+  const nav = (text, run, off) => bar.append(el('button', { textContent: text, onclick: run, disabled: !!off }), ' ');
+  nav('Back to month', () => show(m));
+  nav('‹ Previous day', () => openDay(new Date(YEAR, m, d - 1)), m === 0 && d === 1);
+  nav('Next day ›', () => openDay(new Date(YEAR, m, d + 1)), m === 11 && d === 31);
+  dayview.append(bar, el('h2', { textContent: 'On the calendar' }), field(key, 'On the calendar', 3));
+
+  waterKey = `${key}-water`;
+  const cups = el('div'), count = el('p');
+  drawWater = () => {
+    const n = Number(load(waterKey)) || 0;
+    [...cups.children].forEach((c, i) => c.setAttribute('aria-pressed', i < n));
+    count.textContent = `${n} of 8 glasses`;
+  };
+  for (let i = 1; i <= 8; i++) {
+    const cup = el('button', { className: 'cup', ariaLabel: `Glass ${i}` });
+    // Clicking the last filled glass empties it
+    cup.onclick = () => {
+      const v = String((Number(load(waterKey)) || 0) === i ? i - 1 : i);
+      save(waterKey, v); push(waterKey, v); drawWater();
     };
-    const save = (k, v) => {
-        memory[k] = v;
+    cups.append(cup);
+  }
+  dayview.append(el('h2', { textContent: 'Water' }), cups, count);
+  drawWater();
+
+  tasksKey = `${key}-tasks`;
+  const list = el('div');
+  const read = () => { try { return JSON.parse(load(tasksKey)) || []; } catch { return []; } };
+  const write = tasks => { const v = JSON.stringify(tasks); save(tasksKey, v); push(tasksKey, v); drawTasks(); };
+  drawTasks = () => list.replaceChildren(...read().map((task, i) => {
+    const row = el('label', { className: 'task' });
+    const box = el('input', { type: 'checkbox', checked: task.done });
+    box.onchange = () => { const t = read(); t[i].done = box.checked; write(t); };
+    const del = el('button', { textContent: '×', ariaLabel: 'Delete task' });
+    del.onclick = e => { e.preventDefault(); const t = read(); t.splice(i, 1); write(t); };
+    row.append(box, el('span', { textContent: task.text }), del);
+    return row;
+  }));
+  const add = el('textarea', { rows: 1, placeholder: 'Add a task and press Enter', ariaLabel: 'New task' });
+  add.onkeydown = e => {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    e.preventDefault();
+    const text = add.value.trim();
+    if (!text) return;
+    add.value = '';
+    write([...read(), { text, done: false }]);
+  };
+  dayview.append(el('h2', { textContent: 'Checklist' }), list, add);
+  drawTasks();
+
+  dayview.append(el('h2', { textContent: 'Notes' }), field(`${key}-notes`, 'Notes', 6));
+  scrollTo(0, 0);
+}
+
+function show(m) {
+  dayview.replaceChildren();
+  dayview.hidden = true;
+  document.querySelector('.layout').hidden = tabs.hidden = false;
+  tasksKey = waterKey = '';
+  document.documentElement.style.setProperty('--h', [215,345,145,100,320,45,200,30,15,25,265,165][m]);
+  title.textContent = `${MONTHS[m]} ${YEAR}`;
+  [...tabs.children].forEach((b, i) => b.setAttribute('aria-pressed', i === m));
+  cal.replaceChildren();
+  ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(d => cal.append(el('div', { className: 'head', textContent: d })));
+  const first = new Date(YEAR, m, 1).getDay();
+  const count = new Date(YEAR, m + 1, 0).getDate();
+  const cells = Math.ceil((first + count) / 7) * 7;
+  const now = new Date();
+  for (let i = 0; i < cells; i++) {
+    const d = i - first + 1;
+    const box = el('div', { className: 'day' });
+    if (d >= 1 && d <= count) {
+      if (now.getFullYear() === YEAR && now.getMonth() === m && now.getDate() === d) box.classList.add('today');
+      const num = el('button', { ariaLabel: `Open ${MONTHS[m]} ${d}` });
+      num.append(el('span', { textContent: d }));
+      num.onclick = () => openDay(new Date(YEAR, m, d));
+      box.append(num, field(`${YEAR}-${m}-${d}`, `${MONTHS[m]} ${d}`, 2));
+    }
+    cal.append(box);
+  }
+  side.replaceChildren();
+  [['goals','Goals'], ['todo','To-do'], ['notes','Notes']].forEach(([id, name]) => {
+    const label = el('label', { textContent: name });
+    label.append(field(`${YEAR}-${m}-${id}`, name, 5));
+    side.append(label);
+  });
+}
+
+MONTHS.forEach((name, i) => {
+  const b = el('button', { textContent: name.slice(0, 3) });
+  b.onclick = () => show(i);
+  tabs.append(b);
+});
+let ref = null, pending = 0;
+const failed = e => { syncStatus.textContent = 'Sync error: ' + (e.code || e.message); };
+function push(key, v) {
+  if (!ref) return;
+  pending++;
+  syncStatus.textContent = 'Saving...';
+  ref.child(key).set(v).then(() => { if (!--pending) syncStatus.textContent = 'Synced'; }, e => { pending--; failed(e); });
+}
+function apply(key, v) {
+  save(key, v);
+  const box = document.querySelector(`[data-key="${key}"]`);
+  if (box && box.value !== v) box.value = v;
+  if (key === tasksKey) drawTasks();
+  if (key === waterKey) drawWater();
+}
+try {
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+  const signIn = () => firebase.auth().currentUser
+    ? firebase.auth().signOut()
+    : firebase.auth().signInWithEmailAndPassword(email.value.trim(), password.value)
+        .then(() => { password.value = ''; }, failed);
+  auth.onclick = signIn;
+  password.onkeydown = e => { if (e.key === 'Enter') signIn(); };
+  reset.onclick = () => firebase.auth().sendPasswordResetEmail(email.value.trim())
+    .then(() => { syncStatus.textContent = 'Check your email for a password link'; }, failed);
+  firebase.auth().onAuthStateChanged(user => {
+    if (ref) ref.off();
+    ref = null;
+    login.hidden = !!user;
+    auth.textContent = user ? 'Sign out' : 'Sign in to sync';
+    syncStatus.textContent = user ? 'Connecting...' : 'Not syncing';
+    if (!user) return;
+    ref = db.ref(`users/${user.uid}/calendar`);
+    let first = true;
+    ref.on('value', snap => {
+      const cloud = snap.val() || {};
+      Object.entries(cloud).forEach(([k, v]) => apply(k, v));
+      if (first) {
+        // Upload entries already typed on this device that the cloud lacks
+        first = false;
         try {
-            localStorage.setItem(k, v);
+          Object.keys(localStorage)
+            .filter(k => k.startsWith(YEAR + '-') && !(k in cloud) && load(k))
+            .forEach(k => push(k, load(k)));
         } catch {}
-    };
-    const el = (tag, props={}) => Object.assign(document.createElement(tag), props);
+      }
+      if (!pending) syncStatus.textContent = 'Synced';
+    }, failed);
+  });
+} catch (e) {
+  syncStatus.textContent = 'Add your Firebase config to turn on sync';
+  auth.disabled = true;
+}
 
-    function field(key, label, rows) {
-        const t = el('textarea', {
-            value: load(key),
-            rows,
-            ariaLabel: label
-        });
-        t.dataset.key = key;
-        t.oninput = () => {
-            save(key, t.value);
-            push(key, t.value);
-        };
-        return t;
-    }
-
-    function show(m) {
-        document.documentElement.style.setProperty('--h', [215, 345, 145, 100, 320, 45, 200, 30, 15, 25, 265, 165][m]);
-        title.textContent = `${MONTHS[m]} ${YEAR}`;
-        [...tabs.children].forEach((b, i) => b.setAttribute('aria-pressed', i === m));
-        cal.replaceChildren();
-        ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(d => cal.append(el('div', {
-            className: 'head',
-            textContent: d
-        })));
-        const first = new Date(YEAR, m, 1).getDay();
-        const count = new Date(YEAR, m + 1, 0).getDate();
-        const cells = Math.ceil((first + count) / 7) * 7;
-        const now = new Date();
-        for (let i = 0; i < cells; i++) {
-            const d = i - first + 1;
-            const box = el('div', {
-                className: 'day'
-            });
-            if (d >= 1 && d <= count) {
-                if (now.getFullYear() === YEAR && now.getMonth() === m && now.getDate() === d)
-                    box.classList.add('today');
-                box.append(el('span', {
-                    textContent: d
-                }), field(`${YEAR}-${m}-${d}`, `${MONTHS[m]} ${d}`, 2));
-            }
-            cal.append(box);
-        }
-        side.replaceChildren();
-        [['goals', 'Goals'], ['todo', 'To-do'], ['notes', 'Notes']].forEach(([id, name]) => {
-            const label = el('label', {
-                textContent: name
-            });
-            label.append(field(`${YEAR}-${m}-${id}`, name, 5));
-            side.append(label);
-        });
-    }
-
-    MONTHS.forEach((name, i) => {
-        const b = el('button', {
-            textContent: name.slice(0, 3)
-        });
-        b.onclick = () => show(i);
-        tabs.append(b);
-    });
-    let ref = null,
-        pending = 0;
-    const failed = e => {
-        syncStatus.textContent = 'Sync error: ' + (e.code || e.message);
-    };
-    function push(key, v) {
-        if (!ref)
-            return;
-        pending++;
-        syncStatus.textContent = 'Saving...';
-        ref.child(key).set(v).then(() => {
-            if (!--pending)
-                syncStatus.textContent = 'Synced';
-        }, e => {
-            pending--;
-            failed(e);
-        });
-    }
-    function apply(key, v) {
-        save(key, v);
-        const box = document.querySelector(`[data-key="${key}"]`);
-        if (box && box.value !== v)
-            box.value = v;
-    }
-    try {
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.database();
-        auth.onclick = () => firebase.auth().currentUser
-        ? firebase.auth().signOut()
-        : firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(failed);
-        firebase.auth().onAuthStateChanged(user => {
-            if (ref)
-                ref.off();
-            ref = null;
-            auth.textContent = user ? 'Sign out' : 'Sign in to sync';
-            syncStatus.textContent = user ? 'Connecting...' : 'Not syncing';
-            if (!user)
-                return;
-            ref = db.ref(`users/${user.uid}/calendar`);
-            let first = true;
-            ref.on('value', snap => {
-                const cloud = snap.val() || {};
-                Object.entries(cloud).forEach(([k, v]) => apply(k, v));
-                if (first) {
-                    // Upload entries already typed on this device that the cloud lacks
-                    first = false;
-                    try {
-                        Object.keys(localStorage)
-                        .filter(k => k.startsWith(YEAR + '-') && !(k in cloud) && load(k))
-                        .forEach(k => push(k, load(k)));
-                    } catch {}
-                }
-                if (!pending)
-                    syncStatus.textContent = 'Synced';
-            }, failed);
-        });
-    } catch (e) {
-        syncStatus.textContent = 'Add your Firebase config to turn on sync';
-        auth.disabled = true;
-    }
-
-    const today = new Date();
-    show(today.getFullYear() === YEAR ? today.getMonth() : 0);
-    </script>
+const today = new Date();
+show(today.getFullYear() === YEAR ? today.getMonth() : 0);
+</script>
 </body>
 </html>
-
